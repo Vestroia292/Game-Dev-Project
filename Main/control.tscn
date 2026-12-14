@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://ceeft67afajks"]
+
+[node name="Control" type="Control" unique_id=1337263423]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1760272607]
+layout_mode = 0
+offset_right = 1151.0
+offset_bottom = 647.0
+color = Color(0.19677883, 0.016679645, 1, 1)
+
+[node name="Label" type="Label" parent="." unique_id=963957834]
+layout_mode = 0
+offset_left = 474.0
+offset_top = 115.0
+offset_right = 514.0
+offset_bottom = 138.0
+text = "Test Sentence"
