@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dl4fp23sl1wrh"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_cfrlb"]
+size = Vector2(40, 40)
+
+[node name="PathTest" type="Node3D" unique_id=1984607109]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=365645539]
+mesh = SubResource("PlaneMesh_cfrlb")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="MeshInstance3D" unique_id=863132074]
+transform = Transform3D(1, 0, 0, 0, -0.02169491, 0.9997646, 0, -0.9997646, -0.02169491, 0, 5.1288753, 0)
+
+[node name="Camera3D" type="Camera3D" parent="MeshInstance3D/DirectionalLight3D" unique_id=540704585]
+transform = Transform3D(-0.9977677, -0.06676522, -0.0014488068, 0.062169734, -0.9365754, 0.344908, -0.02438477, 0.3440479, 0.9386354, 0, 13.821335, -1.8923116)
