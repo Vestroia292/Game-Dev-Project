@@ -4,9 +4,15 @@
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_7lv4u"]
 
+[sub_resource type="BoxMesh" id="BoxMesh_fw1ev"]
+
 [node name="Enemy" type="Node3D" unique_id=74993841]
 script = ExtResource("1_fw1ev")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1053461076]
+[node name="Body" type="MeshInstance3D" parent="." unique_id=1053461076]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 mesh = SubResource("CapsuleMesh_7lv4u")
+
+[node name="Nose" type="MeshInstance3D" parent="Body" unique_id=122782360]
+transform = Transform3D(0.505, 0, 0, 0, 0.505, 0, 0, 0, 0.505, 0, 0, -0.545)
+mesh = SubResource("BoxMesh_fw1ev")
