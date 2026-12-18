@@ -1,9 +1,20 @@
 [gd_scene format=3 uid="uid://dl4fp23sl1wrh"]
 
+[ext_resource type="Script" uid="uid://d2q14hp340xd7" path="res://test/path_test.gd" id="1_05ebx"]
+[ext_resource type="PackedScene" uid="uid://cofibaevfgvm" path="res://enemies/enemy.tscn" id="2_vjmk0"]
+
 [sub_resource type="PlaneMesh" id="PlaneMesh_cfrlb"]
 size = Vector2(40, 40)
 
+[sub_resource type="Curve3D" id="Curve3D_7lv4u"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -0.5635958, 0.00012207031, -19.829922, 0, 0, 0, 0, 0, 0, 8.151393, 0.00012207031, -16.06754, 0, 0, 0, 0, 0, 0, 14.067439, 0.00012207031, -8.032318, 0, 0, 0, 0, 0, 0, 8.3180685, 0.00012207031, -1.4876252, 0, 0, 0, 0, 0, 0, -9.128373, 0.00012207031, 6.906414, 0, 0, 0, 0, 0, 0, 7.9888983, 0.00012207031, 16.781761),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0)
+}
+point_count = 6
+
 [node name="PathTest" type="Node3D" unique_id=1984607109]
+script = ExtResource("1_05ebx")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=863132074]
 transform = Transform3D(1, 0, 0, 0, -0.02169491, 0.9997646, 0, -0.9997646, -0.02169491, 0, 5.1288753, 0)
@@ -13,3 +24,8 @@ mesh = SubResource("PlaneMesh_cfrlb")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=540704585]
 transform = Transform3D(1, 0, 0, 0, 0.57357645, 0.81915206, 0, -0.81915206, 0.57357645, 0, 20, 15)
+
+[node name="Path3D" type="Path3D" parent="." unique_id=463809377]
+curve = SubResource("Curve3D_7lv4u")
+
+[node name="Enemy" parent="." unique_id=74993841 instance=ExtResource("2_vjmk0")]
