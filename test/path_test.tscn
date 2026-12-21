@@ -2,13 +2,15 @@
 
 [ext_resource type="Script" uid="uid://d2q14hp340xd7" path="res://test/path_test.gd" id="1_05ebx"]
 [ext_resource type="PackedScene" uid="uid://cofibaevfgvm" path="res://enemies/enemy.tscn" id="2_vjmk0"]
+[ext_resource type="Script" uid="uid://chgq2swiou15y" path="res://enemies/spawner.gd" id="3_vjmk0"]
+[ext_resource type="PackedScene" uid="uid://km22qfwgyp6m" path="res://base/base.tscn" id="4_jqupq"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_cfrlb"]
 size = Vector2(40, 40)
 
 [sub_resource type="Curve3D" id="Curve3D_7lv4u"]
 _data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -0.5635958, 0.00012207031, -19.829922, 0, 0, 0, 0, 0, 0, 8.151393, 0.00012207031, -16.06754, 0, 0, 0, 0, 0, 0, 14.067439, 0.00012207031, -8.032318, 0, 0, 0, 0, 0, 0, 8.3180685, 0.00012207031, -1.4876252, 0, 0, 0, 0, 0, 0, -9.128373, 0.00012207031, 6.906414, 0, 0, 0, 0, 0, 0, 7.9888983, 0.00012207031, 16.781761),
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -0.5635958, 0.00012207031, -19.829922, 0, 0, 0, 0, 0, 0, 8.151393, 0.00012207031, -16.06754, 0, 0, 0, 0, 0, 0, 14.067439, 0.00012207031, -8.032318, 0, 0, 0, 0, 0, 0, 8.3180685, 0.00012207031, -1.4876252, 0, 0, 0, 0, 0, 0, -9.128373, 0.00012207031, 6.906414, 0, 0, 0, 0, 0, 0, 18.239, 0, 17.12008),
 "tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0)
 }
 point_count = 6
@@ -23,9 +25,18 @@ transform = Transform3D(1, 0, 0, 0, -0.02169491, 0.9997646, 0, -0.9997646, -0.02
 mesh = SubResource("PlaneMesh_cfrlb")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=540704585]
-transform = Transform3D(1, 0, 0, 0, 0.57357645, 0.81915206, 0, -0.81915206, 0.57357645, 0, 20, 15)
+transform = Transform3D(1, 0, 0, 0, 0.57357645, 0.81915206, 0, -0.81915206, 0.57357645, 0.26748246, 20, 20.125027)
 
 [node name="Path3D" type="Path3D" parent="." unique_id=463809377]
 curve = SubResource("Curve3D_7lv4u")
 
-[node name="Enemy" parent="." unique_id=74993841 instance=ExtResource("2_vjmk0")]
+[node name="Spawner" type="Node3D" parent="." unique_id=756310814 node_paths=PackedStringArray("path")]
+script = ExtResource("3_vjmk0")
+enemy_scene = ExtResource("2_vjmk0")
+path = NodePath("../Path3D")
+
+[node name="Timer" type="Timer" parent="Spawner" unique_id=1455658725]
+wait_time = 2.0
+
+[node name="Base" parent="." unique_id=135132712 instance=ExtResource("4_jqupq")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)

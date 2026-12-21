@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://km22qfwgyp6m"]
+
+[ext_resource type="Script" uid="uid://7xe1lm10jg6a" path="res://base/base.gd" id="1_mftly"]
+
+[sub_resource type="TorusMesh" id="TorusMesh_r7l70"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mftly"]
+albedo_color = Color(0.24243397, 0.52492726, 1, 1)
+metallic = 0.5
+
+[node name="Base" type="Node3D" unique_id=135132712]
+script = ExtResource("1_mftly")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1129365430]
+mesh = SubResource("TorusMesh_r7l70")
+surface_material_override/0 = SubResource("StandardMaterial3D_mftly")

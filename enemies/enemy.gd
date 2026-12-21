@@ -15,9 +15,15 @@ var distance := 0.0
 var health : float
 var is_alive := true
 
+#atk dmg
+@export var base_damage := 10
+
 func _ready() -> void:
 	add_to_group("enemies")
 	health = max_health
+	if curve != null:
+		global_transform = curve.sample_baked_with_rotation(0.0, true)
+
 	
 func take_damage(amount: float) -> void:
 	if !is_alive:
@@ -39,6 +45,5 @@ func _physics_process(delta: float) -> void:
 	if distance >= curve.get_baked_length():
 		is_alive = false
 		reached_base.emit(self)
-		set_physics_process(false)
 		queue_free()
 		

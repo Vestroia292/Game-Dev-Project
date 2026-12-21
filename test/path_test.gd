@@ -1,19 +1,30 @@
 extends Node3D
 
-@onready var enemy: Enemy = $Enemy
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	enemy.curve = $Path3D.curve
-	enemy.died.connect(_on_enemy_died)
-	enemy.reached_base.connect(_on_enemy_reached_base)
+	$Spawner.enemy_spawned.connect(_on_enemy_spawned)
+	$Base.global_position = $Path3D.curve.sample_baked($Path3D.curve.get_baked_length())
+	$Base.destroyed.connect(_on_base_destroyed)
+	
+func _on_enemy_spawned(e: Enemy) -> void:
+	print(e, " spawned")
+	e.died.connect(_on_enemy_died)
+	e.reached_base.connect(_on_enemy_reached_base)
 	
 func _on_enemy_died(e: Enemy) -> void:
 	print(e, " Enemy died signal received")
 	
 func _on_enemy_reached_base(e: Enemy) -> void:
-	print(e, " Enemy reached end signal received")
+	$Base.take_damage(e.base_damage)
+	print("base took ", e.base_damage, " dmg. Base HP: ", $Base.health)
+	
+func _on_base_destroyed() -> void:
+	print("Base destroyed")
 
+#space to dmg enemy, will be replaced with kevin's tower later
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("ui_accept") && is_instance_valid(enemy):
-		enemy.take_damage(1.0)
-		print(enemy, " enemy took damage, health now: ", enemy.health)
+	if Input.is_action_just_pressed("ui_accept"):
+		var target: Enemy = get_tree().get_first_node_in_group("enemies")
+		if target != null:
+			target.take_damage(1.0)
+			print(target, " enemy took damage, health now: ", target.health)
