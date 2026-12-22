@@ -3,7 +3,7 @@ extends Node3D
 @export var enemy_scene: PackedScene
 @export var spawn_count:= 5
 @export var spawn_interval:= 1.0
-@export var path: Path3D
+@export var curve: Curve3D
 
 var enemies_spawned:= 0
 
@@ -19,7 +19,7 @@ func _ready() -> void:
 func _on_timer_timeout() -> void:
 	if enemies_spawned < spawn_count:
 		var enemy: Enemy = enemy_scene.instantiate()
-		enemy.curve = path.curve
+		enemy.curve = curve
 		add_child(enemy)
 		enemies_spawned+= 1
 		enemy_spawned.emit(enemy)

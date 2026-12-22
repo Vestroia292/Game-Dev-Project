@@ -3,8 +3,10 @@ extends Node3D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$Spawner.enemy_spawned.connect(_on_enemy_spawned)
-	$Base.global_position = $Path3D.curve.sample_baked($Path3D.curve.get_baked_length())
+	$Spawner.curve = $PathBuilder.curve
+	$Base.global_position = $PathBuilder.curve.sample_baked($PathBuilder.curve.get_baked_length())
 	$Base.destroyed.connect(_on_base_destroyed)
+	
 	
 func _on_enemy_spawned(e: Enemy) -> void:
 	print(e, " spawned")

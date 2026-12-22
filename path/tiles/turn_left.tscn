@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://q8krn6a1wphm"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_sbr2h"]
+size = Vector2(4, 4)
+
+[node name="TurnLeft" type="Node3D" unique_id=1087819347]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1046179633]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+mesh = SubResource("PlaneMesh_sbr2h")
+
+[node name="Exit" type="Marker3D" parent="." unique_id=83587354]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 0, -2)
+
+[node name="Waypoints" type="Node3D" parent="." unique_id=388832139]
+
+[node name="turn" type="Marker3D" parent="Waypoints" unique_id=1762383134]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
